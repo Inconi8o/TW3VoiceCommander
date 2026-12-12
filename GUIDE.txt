@@ -1,0 +1,116 @@
+TW3VoiceCommander (TW3VC) - voice orders for Total War: WARHAMMER III battles
+===========================================================================
+
+Hold a key, say an order, let go. Your units obey and a radio voice answers.
+Single-player battles only. English only. Windows only.
+
+Tested in custom battles. Campaign battles (reinforcements, sieges) are experimental and not yet verified in 1.0.0.
+
+PRIVACY AND SAFETY
+  - Speech recognition runs 100% offline on your PC (Vosk). Nothing you say is recorded or sent anywhere.
+  - TW3VC.exe makes no internet connections and has no telemetry.
+  - No memory editing, no DLL injection, no changes to game files. The in-game part is an ordinary battle script.
+  - Single-player only: the mod switches itself off in multiplayer battles.
+
+
+WHAT YOU NEED
+-------------
+1. The Workshop mod "TW3VoiceCommander" (the in-game part).
+2. Recommended (optional): the Workshop mod "Mod Configuration Tool" (MCT). It adds the settings page (talk key,
+   badge modes, reply voice, camera follow). Without it, the defaults apply.
+3. This folder with TW3VC.exe (the part that listens to your microphone).
+4. A microphone. A headset works best.
+
+
+HOW TO USE
+----------
+1. In the game launcher, tick TW3VoiceCommander (and Mod Configuration Tool).
+2. Double-click TW3VC.exe. A window opens: "TW3VoiceCommander is listening". Leave it open.
+   (Windows may show "Windows protected your PC" the first time: see WINDOWS WARNINGS below.)
+3. Start a battle. Small badges appear on your unit cards (L, I1, C2 ...) and over enemies you can see.
+4. Hold Caps Lock, say an order, let go. Example: "infantry one attack enemy cavalry two".
+5. Close the TW3VC window when you are done playing.
+
+Keep TW3VC.exe inside this folder: it needs the "models" and "_internal" folders next to it.
+Windows uses your default microphone (Settings > System > Sound > Input).
+
+
+NAMING UNITS
+------------
+Your units are called by type and number, as on their badges:
+  Lord (L), Hero (H), Infantry (I), Cavalry (C), Chariot (CH), Monster (M), Flyer (F), Artillery (A), Ranged (R)
+  Say the name or the badge:  "infantry two" or "i two",  "chariot one" or "c h one",  "lord" or "l".
+Enemy units: put "enemy" or "hostile" first: "enemy cavalry one", "hostile i three".
+  After an attack word you can leave it out: "i one attack c two".
+Groups:  "all units", "everyone", "all infantry", "all cavalry", "all archers" / "all ranged", "flying units",
+  "all monsters", "all artillery", "all heroes", "selected units", "group two".
+Several units:  "i one and i two attack enemy lord",  "i one and two halt".
+
+
+ORDERS
+------
+  <who> attack / engage / charge <enemy>         "c one charge enemy r two"
+  <who> attack                                   attacks the closest enemy
+  <who> move to <unit>                           "m one move to i three", "i two move to enemy lord"
+  <who> move to location                         moves to where your mouse points
+  <who> halt / stop / hold position
+  <who> advance / forward      <who> fall back / pull back
+  <who> retreat / withdraw
+  <who> melee mode / ranged mode
+  <who> hold fire / fire at will
+  <who> skirmish on / skirmish off
+  <who> guard mode             <who> run / walk (toggle pace)
+  <who> take off / land        (flying units)
+  <who> drop guns              (artillery crews; re-manning a gun is done by hand)
+  <who> camera / camera <who>  moves the camera to that unit
+  select <who>                 "select all infantry", "select i one and c two"
+  deselect <who>
+  <who> create group <n>       group <n>    (control groups)
+  enemy tags off / on          hides / shows the enemy badges
+  radio off / on               mutes / unmutes the spoken replies
+
+GAME SPEED
+  game pause                   game half speed
+  game normal speed / game play
+  game forward                 game fast forward
+
+
+SETTINGS (in game: Mod Configuration Tool > TW3VoiceCommander)
+--------
+  Voice commands on/off
+  Order confirmations: spoken reply / chime and buzz / silent
+  Reply voice: matches your army, or always Human / Dwarf / Elf / Greenskin / Undead / Chaos / Skaven / Lizardmen
+  Your unit badges and enemy unit badges: always / only while talking / off
+  Talk key: Caps Lock / Right Alt / the ` ~ key / mouse button 4 / mouse button 5
+  Camera follows orders: off / on      Camera distance: close / medium / keep my distance
+Settings apply in battle. TW3VC remembers them, so your talk key works from the next start.
+
+
+WINDOWS WARNINGS (SmartScreen, anti-virus)
+-------------------------------------------
+TW3VC.exe is not code-signed (signing requires publishing a legal identity). Windows SmartScreen therefore shows
+"Windows protected your PC" on first start: click More info, then Run anyway.
+Some anti-virus programs are wary of any program that watches a key, as TW3VC does for the talk key. TW3VC only
+reacts to the one talk key you chose, and only while the game is the active window; it never records typing.
+To check your download: compare its SHA-256 checksum with the one on the download page
+(PowerShell: Get-FileHash TW3VC_v1.0.0.zip), and see the VirusTotal scan linked there.
+
+
+TROUBLESHOOTING
+---------------
+- No badges in battle: the mod is not ticked in the launcher, or "Voice commands on" is off in MCT.
+- Badges but no answer: TW3VC.exe is not running. Start it (it can be started during a battle).
+- "Say again": the order was not understood. Speak a little slower, hold the key until you finish.
+- Nothing heard at all: check the default microphone in Windows and
+  Settings > Privacy > Microphone > "Let desktop apps access your microphone".
+- The talk key does nothing: click into the game window first. TW3VC listens only while the game is in front.
+- To report a problem, attach the log file %TEMP%\tw3vc.log (paste that into the Windows Explorer address bar).
+  It holds the orders that were heard, no audio.
+
+
+LICENCES
+--------
+TW3VC uses free software: Vosk speech recognition and its English model (Apache 2.0), Python, NumPy, sounddevice /
+PortAudio and others. Their licences are in THIRD_PARTY_LICENSES.txt.
+TW3VoiceCommander is an independent, fan-made mod and companion app. It is not affiliated with, endorsed by, or
+supported by Creative Assembly, SEGA, or Games Workshop.
